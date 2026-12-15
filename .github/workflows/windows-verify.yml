@@ -58,6 +58,12 @@ jobs:
           if (!$status.RealTimeProtectionEnabled) {
             Set-MpPreference -DisableRealtimeMonitoring $false -ErrorAction Continue
           }
+          $status = Get-MpComputerStatus
+          if (!$status.AntivirusSignatureLastUpdated -or $status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-7)) {
+            Update-MpSignature -UpdateSource MMPC
+            $status = Get-MpComputerStatus
+          }
+          $status | Format-List AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated
           if (!$status.AntivirusEnabled -or !$status.AntivirusSignatureLastUpdated -or $status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-7)) { throw 'No up-to-date antivirus on runner.' }
           $scan = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
           $qa = Join-Path $env:RUNNER_TEMP 'YuntuScan'
