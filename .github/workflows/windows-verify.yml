@@ -93,8 +93,8 @@ jobs:
           if ($hash -ne (Get-FileHash 'release\YuntuDouyin-1.0.0-Windows-x64-Setup.exe').Hash) { throw 'Package was changed' }
           "$hash  YuntuDouyin-1.0.0-Windows-x64-Setup.exe" | Set-Content 'release\SHA256SUMS.txt' -Encoding ascii
           "Installed, verified and uninstalled. SHA-256: $hash" | Out-File $env:GITHUB_STEP_SUMMARY -Append
-      - name: Retain tested installer for private review only
-        if: github.event.repository.private == true
+      - name: Retain tested installer for an authorized manual main release
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'yuntu2026/yt-douyin-archive'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: windows-verified-candidate

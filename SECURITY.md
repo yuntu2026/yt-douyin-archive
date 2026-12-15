@@ -2,11 +2,13 @@
 
 ## 安装前
 
-请仅从 `yuntu2026/yt-douyin-archive` 仓库获取源码。Windows 安装版目前没有正式发布。不要运行来历不明的“免配置版”，也不要为运行本工具关闭安全软件、添加排除目录或恢复被隔离的文件。
+请仅从 [官方发布页](https://github.com/yuntu2026/yt-douyin-archive/releases) 获取安装版和源码。当前 Windows 安装包未签名。早期未发布的开发包曾被 360 启发式隔离，原因尚未定性，未分发该文件。发行构建在独立 Windows 环境中重新生成，通过 Defender 扫描、安装、自检和卸载后才留存，未做 360 复测。单一引擎的检测结果不能保证所有环境安全。不要运行来历不明的“免配置版”，也不要为运行本工具关闭安全软件、添加排除目录或恢复被隔离的文件。
 
 如果发布页附有 `SHA256SUMS.txt`，在下载目录的 PowerShell 中执行：
 
 ```powershell
+Get-FileHash .\YuntuDouyin-1.0.0-Windows-x64-Setup.exe -Algorithm SHA256
+# 如果下载的是源码包，则运行：
 Get-FileHash .\YuntuDouyin-1.0.0-Source.zip -Algorithm SHA256
 ```
 

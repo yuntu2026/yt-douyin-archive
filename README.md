@@ -1,7 +1,7 @@
 ![云途抖音入库工具｜下载音频，转写口播，把每条视频存进飞书](docs/展示/banner.png)
 
 <p align="center"><strong>Windows 10 / 11 x64</strong>　·　中文语音识别　·　无需独立显卡　·　非商业使用</p>
-<p align="center"><a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
+<p align="center"><a href="https://github.com/yuntu2026/yt-douyin-archive/releases/latest"><b>下载 Windows 安装版</b></a>　/　<a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
 
 ---
 
@@ -44,9 +44,13 @@
 ## 先跑通一条，再批量导入
 
 > [!IMPORTANT]
-> **目前提供源码版。** 点击仓库顶部的绿色 **Code → Download ZIP**，解压后按下方步骤运行。Windows 安装包仍在验证中，当前请勿从其他渠道下载安装程序。[安全与隐私说明](SECURITY.md)
+> **Windows 用户**：打开 [Releases](https://github.com/yuntu2026/yt-douyin-archive/releases)，在 Assets 中选择 `Windows-x64-Setup.exe` 结尾的安装包，不是 Source code。程序未做代码签名，请按 [安全说明](SECURITY.md) 核对 SHA-256。若安全软件报警请停止安装，不要关闭防护。
 
-### 1 · 准备环境
+### 1 · 选一种方式启动
+
+**安装版**：双击安装程序，完成后从桌面打开「云途抖音入库工具」。桌面运行时、Node.js 和飞书 MCP 已随包提供。第一次使用仍需准备 Python 3.12 x64（本机转写）、模型和自己的飞书应用；程序会按需下载并校验 FFmpeg。按 [首次配置指南](docs/首次配置.md) 操作，不用执行下面的开发命令。
+
+**源码版**：
 
 在 Windows x64 上安装 [Python 3.12 x64](https://www.python.org/downloads/release/python-31210/) 和 [Node.js 22](https://nodejs.org/en/download)。下载并解压源码，在能看到 `app.py` 的文件夹里打开 PowerShell，依次运行：
 
