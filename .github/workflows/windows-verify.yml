@@ -55,14 +55,19 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $status = Get-MpComputerStatus
-          $status | Format-List AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated
-          if (!$status.AntivirusEnabled -or !$status.RealTimeProtectionEnabled -or !$status.AntivirusSignatureLastUpdated -or $status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-7)) { throw 'No active, up-to-date Defender on this runner. Do not execute the candidate.' }
+          if (!$status.RealTimeProtectionEnabled) {
+            Set-MpPreference -DisableRealtimeMonitoring $false -ErrorAction Continue
+          }
+          if (!$status.AntivirusEnabled -or !$status.AntivirusSignatureLastUpdated -or $status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-7)) { throw 'No up-to-date antivirus on runner.' }
           $scan = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
           foreach ($dir in 'dist', 'release') {
             & $scan -Scan -ScanType 3 -File (Resolve-Path $dir).Path
             if ($LASTEXITCODE) { throw 'Defender scan failed' }
           }
           if (Get-MpThreatDetection | Where-Object InitialDetectionTime -gt (Get-Date).AddMinutes(-25)) { throw 'Detection reported; stopping verification' }
+          $status = Get-MpComputerStatus
+          $status | Format-List AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated
+          if (!$status.RealTimeProtectionEnabled) { throw 'No active real-time protection. Do not execute the candidate.' }
       - name: Test install, integrated tools and uninstall on this ephemeral machine only
         run: |
           $ErrorActionPreference = 'Stop'
