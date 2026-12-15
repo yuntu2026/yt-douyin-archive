@@ -88,4 +88,18 @@ jobs:
           if (!$r.ui -or !$r.yt_dlp -or $r.mcp -ne 'bitable.v1.appTableRecord.create') { throw 'Self-test incomplete' }
           $u = Start-Process "$dest\unins000.exe" -ArgumentList '/VERYSILENT /NORESTART' -Wait -PassThru
           if ($u.ExitCode -or (Test-Path "$dest\云途抖音入库工具.exe")) { throw 'Uninstall failed' }
-          'Installed, verified and uninstalled. No release uploaded.' | Out-File $env:GITHUB_STEP_SUMMARY -Append
+          if (Get-MpThreatDetection | Where-Object InitialDetectionTime -gt (Get-Date).AddMinutes(-25)) { throw 'Detection reported during verification' }
+          $hash = (Get-FileHash $installer).Hash
+          if ($hash -ne (Get-FileHash 'release\YuntuDouyin-1.0.0-Windows-x64-Setup.exe').Hash) { throw 'Package was changed' }
+          "$hash  YuntuDouyin-1.0.0-Windows-x64-Setup.exe" | Set-Content 'release\SHA256SUMS.txt' -Encoding ascii
+          "Installed, verified and uninstalled. SHA-256: $hash" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+      - name: Retain tested installer for private review only
+        if: github.event.repository.private == true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-verified-candidate
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            release/YuntuDouyin-1.0.0-Windows-x64-Setup.exe
+            release/SHA256SUMS.txt
