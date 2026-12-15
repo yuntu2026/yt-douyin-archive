@@ -1,0 +1,5 @@
+{
+  "name": "douyin-ingest-local",
+  "private": true,
+  "dependencies": { "@larksuiteoapi/lark-mcp": "0.5.1" }
+}

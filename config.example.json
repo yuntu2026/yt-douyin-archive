@@ -1,0 +1,40 @@
+{
+  "yt_dlp": {
+    "cookie_file": "",
+    "cookies_from_browser": "",
+    "ffmpeg": "",
+    "keep_audio": true
+  },
+  "asr": {
+    "python": "%LOCALAPPDATA%/YuntuDouyin/data/voice/venv/Scripts/python.exe",
+    "model": "%USERPROFILE%/.cache/modelscope/models/iic--speech_seaco_paraformer_large_asr_nat-zh-cn-16k-common-vocab8404-pytorch/snapshots/master",
+    "vad": "%USERPROFILE%/.cache/modelscope/models/iic--speech_fsmn_vad_zh-cn-16k-common-pytorch/snapshots/master",
+    "punc": "%USERPROFILE%/.cache/modelscope/models/iic--punc_ct-transformer_cn-en-common-vocab471067-large/snapshots/master",
+    "ncpu": 4,
+    "timeout_seconds": 1800
+  },
+  "mcp": {
+    "transport": "stdio",
+    "command": "",
+    "args": [],
+    "credential_file": "",
+    "node": "",
+    "create_tool": "bitable.v1.appTableRecord.create",
+    "argument_style": "lark-mcp"
+  },
+  "target": {
+    "app_token": "",
+    "table_id": "",
+    "url_type": "text",
+    "fields": {
+      "video_id": "视频ID",
+      "title": "标题",
+      "url": "视频链接",
+      "author": "作者",
+      "description": "作品描述",
+      "duration": "时长秒",
+      "published_at": "发布时间",
+      "transcript": "视频原文"
+    }
+  }
+}
