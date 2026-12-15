@@ -1,0 +1,41 @@
+name: 使用中遇到问题
+description: 报告安装、视频采集、语音转写或飞书写入问题
+title: '[问题] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请不要在这里发送密钥、Cookies、完整分享文案、私人音频、表格链接、历史数据库或配置文件。若涉及安全漏洞，请先看仓库中的 SECURITY.md。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 卡在哪一步？
+      options:
+        - 安装或启动
+        - 首次配置
+        - 采集视频
+        - 本机转写
+        - 写入飞书或回读
+        - 看板、历史或其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统和版本
+      placeholder: 例如 Windows 11 x64；源码版 v1.0.0；Python 3.12
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 你做了什么？实际发生了什么？
+      placeholder: 例如，批量粘贴三条链接，第二条转写时停止。这里不需要粘贴实际链接。
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: 脱敏后的错误信息
+      description: 只保留错误码、阶段和必要文字。不要附带个人路径、账号或访问凭据。
+      render: text

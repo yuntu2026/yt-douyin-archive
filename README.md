@@ -1,8 +1,7 @@
-<p align="center"><img src="yuntu.png" width="84" alt="云途猫头鹰"></p>
-<h1 align="center">云途抖音入库工具</h1>
-<p align="center"><strong>抖音音频下载 · 视频文案提取 · 飞书批量归档</strong></p>
-<p align="center">Windows 10 / 11 x64　·　中文语音识别　·　支持 CPU　·　非商业使用</p>
-<p align="center"><a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="LICENSE.txt">使用许可</a>　/　<a href="https://github.com/yuntu2026">云途 GitHub</a></p>
+![云途抖音入库工具｜下载音频，转写口播，把每条视频存进飞书](docs/展示/banner.png)
+
+<p align="center"><strong>Windows 10 / 11 x64</strong>　·　中文语音识别　·　无需独立显卡　·　非商业使用</p>
+<p align="center"><a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
 
 ---
 
@@ -10,7 +9,18 @@
 
 把抖音分享文案粘进看板，点一次「写入飞书」。工具会下载音频，在你的电脑上把口播转成文字，再把每条作品整理成飞书多维表格里的一行。下次只要在「视频原文」列搜索那句话，就能找到作品，点原链接回看。
 
-![从分享文案到视频原文：采集、转写、入库](docs/实战配图/flow.png)
+![云途入库看板：批量粘贴、处理进度、历史和失败重试](docs/展示/dashboard.png)
+
+<p align="center"><sub>Windows 桌面程序实机截图 · 内容为演示数据，不包含用户历史。</sub></p>
+
+<details>
+<summary><strong>查看视频详情与首次配置界面</strong></summary>
+
+| 查看口播和互动数据 | 连接自己的飞书与本机模型 |
+| :---: | :---: |
+| ![视频详情](docs/展示/detail.png) | ![首次配置](docs/展示/setup.png) |
+
+</details>
 
 > **下载的是什么？** 默认保存 WAV 音频、逐字稿和作品资料，**不保留完整 MP4 视频**。「作品描述」来自作者发布时的配文，「视频原文」来自音轨识别，两者分开保存。没有识别到语音时，原文留空，不拿标题充数。
 
@@ -30,9 +40,11 @@
 - **看进度，也能查历史**：看板显示采集、转写、写入三个阶段。按作者、标题或视频 ID 搜索，打开详情复制完整原文，失败项可单独重试。
 - **重复提交不重复建行**：先查视频 ID，没找到就新增，找到一行就更新，已有多行则停止。写完回读核对数字、封面链接和全文。
 
+<a id="quick-start"></a>
 ## 先跑通一条，再批量导入
 
-**当前发布状态：源码版。** Windows 安装包仍在验证中。面向普通用户的安装版确认可用后，会放在本仓库的 Releases，源码 ZIP 不是安装程序。
+> [!IMPORTANT]
+> **目前提供源码版。** 点击仓库顶部的绿色 **Code → Download ZIP**，解压后按下方步骤运行。Windows 安装包仍在验证中，当前请勿从其他渠道下载安装程序。[安全与隐私说明](SECURITY.md)
 
 ### 1 · 准备环境
 
@@ -100,6 +112,8 @@ npm.cmd ci --ignore-scripts
 </details>
 
 ## 反馈与许可
+
+[报告故障](https://github.com/yuntu2026/yt-douyin-archive/issues/new?template=bug.yml) · [提出功能建议](https://github.com/yuntu2026/yt-douyin-archive/issues/new?template=feature.yml) · [安全问题](SECURITY.md)
 
 反馈问题时，请附上 Windows 版本、失败阶段和脱敏错误信息。**不要上传 App Secret、Cookies、真实表格链接、私人音频或整个数据目录。**
 
