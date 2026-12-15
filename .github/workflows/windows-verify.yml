@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 20
     defaults:
       run:
@@ -60,8 +60,13 @@ jobs:
           }
           if (!$status.AntivirusEnabled -or !$status.AntivirusSignatureLastUpdated -or $status.AntivirusSignatureLastUpdated -lt (Get-Date).AddDays(-7)) { throw 'No up-to-date antivirus on runner.' }
           $scan = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+          $qa = Join-Path $env:RUNNER_TEMP 'YuntuScan'
+          New-Item -Type Directory -Path $qa | Out-Null
           foreach ($dir in 'dist', 'release') {
-            & $scan -Scan -ScanType 3 -File (Resolve-Path $dir).Path
+            Copy-Item -Path $dir -Destination $qa -Recurse
+            $scanPath = Join-Path $qa $dir
+            Get-ChildItem $scanPath -Filter '*.exe' -Recurse | Get-FileHash
+            & $scan -Scan -ScanType 3 -File $scanPath
             if ($LASTEXITCODE) { throw 'Defender scan failed' }
           }
           if (Get-MpThreatDetection | Where-Object InitialDetectionTime -gt (Get-Date).AddMinutes(-25)) { throw 'Detection reported; stopping verification' }
@@ -71,7 +76,7 @@ jobs:
       - name: Test install, integrated tools and uninstall on this ephemeral machine only
         run: |
           $ErrorActionPreference = 'Stop'
-          $installer = (Resolve-Path 'release\YuntuDouyin-1.0.0-Windows-x64-Setup.exe').Path
+          $installer = Join-Path $env:RUNNER_TEMP 'YuntuScan\release\YuntuDouyin-1.0.0-Windows-x64-Setup.exe'
           Get-FileHash $installer
           $dest = Join-Path $env:RUNNER_TEMP 'YuntuInstalledQA'
           if (Test-Path $dest) { throw 'Expected unused install directory' }
