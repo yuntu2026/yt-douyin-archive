@@ -2,8 +2,15 @@
 
 ![抖音入库工具 · 把视频口播整理进飞书表格](readme-cover.png)
 
+把获准处理的抖音视频转成逐字稿，再把链接和文本批量写进飞书表格。
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 安装 Windows 版 | [下载 1.0.0 安装包](https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/YuntuDouyin-1.0.0-Windows-x64-Setup.exe) · [首次配置](docs/首次配置.md) |
+| 试一条链接 | [快速开始](#quick-start) · [问题反馈](https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose) |
+
 <p align="center"><strong>Windows 10 / 11 x64</strong>　·　中文语音识别　·　无需独立显卡　·　MIT 源码</p>
-<p align="center"><a href="https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/YuntuDouyin-1.0.0-Windows-x64-Setup.exe"><b>下载 Windows 安装版 · 1.0.0</b></a>　/　<a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
+[开发实战与提示词](docs/开发实战.md) · [使用许可](LICENSE.txt)
 
 当前源码按 MIT 协议开放。历史发行包按随包许可使用。安装包约 89 MiB，未签名。[核对 SHA256](https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/SHA256SUMS.txt) · [安全说明](SECURITY.md)
 
@@ -17,7 +24,7 @@
 
 把抖音分享文案粘进看板，点一次「写入飞书」。工具会下载音频，在你的电脑上把口播转成文字，再把每条作品整理成飞书多维表格里的一行。下次只要在「视频原文」列搜索那句话，就能找到作品，点原链接回看。
 
-![云途入库看板：批量粘贴、处理进度、历史和失败重试](docs/展示/dashboard.png)
+![云途入库看板：批量粘贴、处理进度、历史和失败重试](docs/展示/dashboard-readme.png)
 
 <p align="center"><sub>Windows 桌面程序实机截图 · 内容为演示数据，不包含用户历史。</sub></p>
 
@@ -26,7 +33,7 @@
 
 | 查看口播和互动数据 | 连接自己的飞书与本机模型 |
 | :---: | :---: |
-| ![视频详情](docs/展示/detail.png) | ![首次配置](docs/展示/setup.png) |
+| ![视频详情](docs/展示/detail-readme.png) | ![首次配置](docs/展示/setup-readme.png) |
 
 </details>
 
@@ -103,16 +110,36 @@ npm.cmd ci --ignore-scripts
 
 ## 常见问题
 
-**音频会传到云端吗？** 语音识别在本机完成，程序不把音频作为附件上传。采集需要访问视频平台，写入时会把配置的资料、链接和完整原文发往你的飞书表格。请检查表格的共享范围。
+<details>
+<summary>音频会传到云端吗？</summary>
 
-**为什么播放量是 0，其他数字却有值？** 工具保留接口返回的数字 `0`，没有返回的字段留空。匿名接口给出的 `0` 不代表视频实际无人观看。再次提交默认复用本地结果，不是实时数据监控。
+语音识别在本机完成，程序不把音频作为附件上传。采集需要访问视频平台，写入时会把配置的资料、链接和完整原文发往你的飞书表格。请检查表格的共享范围。
 
-**为什么有些视频不能下载？** 作品权限、链接有效期和平台接口都可能影响采集。工具不绕过登录或观看权限。封面保存为链接，原站地址可能失效。
-
-**逐字稿可以直接引用吗？** 识别可能听错人名、术语、数字或方言。正式引用前请对照原音，使用他人作品前请确认授权。
+</details>
 
 <details>
-<summary><strong>开发者：运行测试与构建 Windows 安装程序</strong></summary>
+<summary>为什么播放量是 0，其他数字却有值？</summary>
+
+工具保留接口返回的数字 `0`，没有返回的字段留空。匿名接口给出的 `0` 不代表视频实际无人观看。再次提交默认复用本地结果，不是实时数据监控。
+
+</details>
+
+<details>
+<summary>为什么有些视频不能下载？</summary>
+
+作品权限、链接有效期和平台接口都可能影响采集。工具不绕过登录或观看权限。封面保存为链接，原站地址可能失效。
+
+</details>
+
+<details>
+<summary>逐字稿可以直接引用吗？</summary>
+
+识别可能听错人名、术语、数字或方言。正式引用前请对照原音，使用他人作品前请确认授权。
+
+</details>
+
+<details>
+<summary>开发者怎样运行测试并构建 Windows 安装程序？</summary>
 
 在独立源码副本中使用上面的虚拟环境，准备 Node.js 22 Windows x64 官方发行目录（含 `node.exe` 和 `LICENSE`）及 Inno Setup 6.7.3。把命令中的路径改成实际路径。
 
