@@ -2,10 +2,10 @@
 
 ![云途抖音入库工具｜下载音频，转写口播，把每条视频存进飞书](docs/展示/banner.png)
 
-<p align="center"><strong>Windows 10 / 11 x64</strong>　·　中文语音识别　·　无需独立显卡　·　非商业使用</p>
+<p align="center"><strong>Windows 10 / 11 x64</strong>　·　中文语音识别　·　无需独立显卡　·　MIT 源码</p>
 <p align="center"><a href="https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/YuntuDouyin-1.0.0-Windows-x64-Setup.exe"><b>下载 Windows 安装版 · 1.0.0</b></a>　/　<a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
 
-个人学习和非商业使用免费，商业使用须事先取得书面授权。安装包约 89 MiB，未签名。[核对 SHA256](https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/SHA256SUMS.txt) · [安全说明](SECURITY.md)
+当前源码按 MIT 协议开放。历史发行包按随包许可使用。安装包约 89 MiB，未签名。[核对 SHA256](https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/SHA256SUMS.txt) · [安全说明](SECURITY.md)
 
 ## 第一次用，先存一条视频
 
@@ -134,15 +134,17 @@ npm.cmd ci --ignore-scripts
 
 本工具由 [云途 · yuntu2026](https://github.com/yuntu2026) 维护，不是抖音或飞书官方产品。`yt-douyin-archive` 专注于音频下载、口播转写与作品归档，其他抖音工具独立发布。
 
-## 为什么采用非商业许可
+## 使用与分享
 
-我看到有人把我免费分享的 Skill 拿去卖。为了让大家知道哪些工具可以免费获取，也让使用范围更清楚，我给这款工具和自己发布的 Skill 都写明了许可。
+这个项目采用 [MIT 协议](LICENSE.txt)，你可以免费使用、修改，也可以用它接单赚钱。
 
-**个人学习和非商业使用免费，商业使用须事先取得书面授权。** 详见[云途非商业源码许可 1.1](LICENSE.txt)。
+如果它真的帮你赚到了钱，欢迎回来告诉我一声。我也挺想知道，大家用它做出了什么有意思的东西。
 
-免费再分发时请保留署名、项目链接和许可全文，修改版请注明改动和日期。打包售卖、收费部署、用于企业经营等商业用途，须事先取得书面授权。请留意许可第六条的担保和责任限制。
+如果觉得好用，欢迎给项目点个 Star。
 
-[第三方组件和模型](THIRD_PARTY.md)按各自许可使用。旧版安装包按随包提供的许可使用。
+接单不用事先申请，也不用在主页挂我的名字。分发软件副本或实质性部分时，请保留版权声明和 MIT 许可全文。第三方内容按各自许可使用。
+
+[第三方组件和模型](THIRD_PARTY.md)按各自许可使用。
 
 ---
 

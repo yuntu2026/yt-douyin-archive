@@ -290,7 +290,7 @@ class Board(QMainWindow):
         dialog = QMessageBox(self)
         dialog.setWindowTitle('关于与许可')
         dialog.setText('云途抖音入库工具   1.0.0')
-        dialog.setInformativeText('© 2026 云途 · 非商业源码许可\n个人学习、研究和非商业使用免费。商业使用请先取得书面授权。\n第三方组件遵循各自许可。')
+        dialog.setInformativeText('© 2026 云途 · MIT License\n允许商用和修改。分发时请保留版权声明和许可全文。\n第三方组件遵循各自许可。')
         view = dialog.addButton('查看许可', QMessageBox.ActionRole)
         dialog.addButton('关闭', QMessageBox.AcceptRole)
         dialog.exec()

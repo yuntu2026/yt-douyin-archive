@@ -1,49 +1,21 @@
-云途非商业源码许可 1.1 / Yuntu Noncommercial Source License 1.1
-Copyright © 2026 云途（yuntu2026）。保留未明确授予的权利。
+MIT License
 
-请特别注意第二条的商业使用限制及第六条的责任限制。商业使用须事先取得书面授权。本许可允许非商业使用及分享，不属于 OSI 批准的开源许可。
+Copyright (c) 2026 Yuntu (yuntu2026)
 
-一、许可对象与可免费使用的范围
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-本许可适用于随本许可提供或明确采用本许可的项目中，云途有权许可的源代码、软件、Skill（含技能指令、提示词、脚本和模板）、文档及原创内容。另有单独声明的内容按其声明执行。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-在遵守本许可的前提下，云途授予你全球范围、非独占、免费的许可，允许你为个人学习、研究、非商业教学、交流及其他非商业目的使用、复制、运行、修改、编译、展示、再分发及通过网络分享上述内容。欢迎在 GitHub 上复刻项目、提交修复和分享改进。
-
-二、商业使用须事先取得书面授权
-
-商业使用是指以获得直接或间接商业利益、金钱报酬为主要目的，或用于营利性组织经营活动的使用。未经云途事先书面授权，不得将本项目、修改版或其中受本许可保护的实质性部分用于下列商业用途。
-
-1. 出售、转卖、出租或收费分发软件、Skill、源码、提示词、模板或文档，包括改名、换标、翻译、拆分、合并或重新打包后销售。
-2. 将上述内容作为付费课程、会员、社群、资料包或其他收费产品的内容、赠品或购买权益，或对获取上述内容的下载入口收费。
-3. 以本项目为基础提供收费安装、代部署、定制、受托开发或客户交付服务，或将其集成到商业产品、插件、网站、接口或在线服务中。
-4. 将本项目用于企业日常经营、商业客户服务或其他商业用途。
-
-商业合作请通过云途官方 GitHub 主页 https://github.com/yuntu2026 公布的联系方式申请，并说明项目、具体用途和分发方式。未收到书面授权不视为同意。
-
-三、分享、署名与品牌
-
-免费再分发原版或修改版时，请保留本许可全文、原有版权声明及适用的第三方声明，并注明云途和原项目地址。发布修改版还须清楚说明修改内容和日期，不得冒充官方版本、暗示云途背书或向他人授予本许可未授予的商业权利。
-
-云途名称、标识、商标、猫头鹰图形等品牌资产不随本许可转让。可以在介绍原版和标注来源时如实展示。对外发布修改版时，请移除或替换会使人误认为云途官方出品的品牌标识，另有书面授权的除外。
-
-四、第三方内容、用户素材与产出
-
-本许可不授予第三方代码、依赖、模型、角色、图片、字体、音视频、商标或其他第三方内容的权利。相关部分按各自许可及适用法律使用。本许可不限制这些独立组件原本允许的使用、更换、调试或再分发，包括为调试对 LGPL 组件的修改所必需的逆向工程。
-
-用户保留对自己提供的素材及独立创作享有的权利。使用本项目本身不会使云途取得用户作品的权利，也不使所有产出自动适用本许可。产出中包含的项目代码、运行程序、模板、第三方素材等仍分别受相应条款约束。使用工具开展商业活动仍适用第二条。
-
-使用者应自行确认输入、处理和分享内容的权限，遵守适用法律、平台规则和个人信息保护要求。
-
-五、版本与许可终止
-
-各版本以随附或明确适用于该版本的许可为准。后续许可变更不追溯撤销已按旧版许可合法取得的权利。另有书面授权的，在该授权约定的范围内按约定执行。
-
-违反本许可时，本许可授予的权利自动终止，使用者应停止未经授权的使用和分发。本许可不限制法律规定不得排除的权利。
-
-六、无担保与责任限制
-
-软件和资料按现状提供。请在使用前备份重要数据，核对处理结果，并自行评估使用风险。在适用法律允许的范围内，云途不保证软件持续可用、无错误或适合特定用途，也不对因使用或无法使用而造成的损失承担责任。
-
-上述限制不适用于造成人身损害、因故意或重大过失造成对方财产损失，以及法律规定不得免除或限制责任的其他情形。
-
-本许可以中文文本为准。
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
