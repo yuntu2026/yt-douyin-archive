@@ -1,9 +1,17 @@
+# 云途抖音入库工具
+
 ![云途抖音入库工具｜下载音频，转写口播，把每条视频存进飞书](docs/展示/banner.png)
 
 <p align="center"><strong>Windows 10 / 11 x64</strong>　·　中文语音识别　·　无需独立显卡　·　非商业使用</p>
-<p align="center"><a href="https://github.com/yuntu2026/yt-douyin-archive/releases/latest"><b>下载 Windows 安装版</b></a>　/　<a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
+<p align="center"><a href="https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/YuntuDouyin-1.0.0-Windows-x64-Setup.exe"><b>下载 Windows 安装版 · 1.0.0</b></a>　/　<a href="#quick-start">快速开始</a>　/　<a href="docs/首次配置.md">首次配置</a>　/　<a href="docs/开发实战.md">开发实战与提示词</a>　/　<a href="https://github.com/yuntu2026/yt-douyin-archive/issues/new/choose">问题反馈</a>　/　<a href="LICENSE.txt">使用许可</a></p>
 
----
+个人学习和非商业使用免费，商业使用须事先取得书面授权。安装包约 89 MiB，未签名。[核对 SHA256](https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.0.0/SHA256SUMS.txt) · [安全说明](SECURITY.md)
+
+## 第一次用，先存一条视频
+
+1. **装好看板。** 下载上面的安装版，核对文件后双击安装。打开「云途抖音入库工具」。
+2. **接好飞书和转写。** 在「首次配置」里填入自己的飞书应用与多维表格，按提示准备 Python 3.12 和语音模型，建议预留 8 GB。[跟着配置图操作](docs/首次配置.md)
+3. **验证结果。** 粘贴一条自己有权处理的分享链接，点「写入飞书」。看到「已写入」后，去表格的「视频原文」里搜一句刚听到的话。
 
 **收藏了一条视频，过几周只记得里面的一句话，怎么找回来？**
 
@@ -50,7 +58,8 @@
 
 **安装版**：双击安装程序，完成后从桌面打开「云途抖音入库工具」。桌面运行时、Node.js 和飞书 MCP 已随包提供。第一次使用仍需准备 Python 3.12 x64（本机转写）、模型和自己的飞书应用；程序会按需下载并校验 FFmpeg。按 [首次配置指南](docs/首次配置.md) 操作，不用执行下面的开发命令。
 
-**源码版**：
+<details>
+<summary>开发者选读 · 从源码启动</summary>
 
 在 Windows x64 上安装 [Python 3.12 x64](https://www.python.org/downloads/release/python-31210/) 和 [Node.js 22](https://nodejs.org/en/download)。下载并解压源码，在能看到 `app.py` 的文件夹里打开 PowerShell，依次运行：
 
@@ -60,6 +69,8 @@ py -3.12 -m venv .venv
 npm.cmd ci --ignore-scripts
 .\启动抖音入库.cmd
 ```
+
+</details>
 
 ### 2 · 选择使用方式
 
@@ -132,3 +143,9 @@ npm.cmd ci --ignore-scripts
 免费再分发时请保留署名、项目链接和许可全文，修改版请注明改动和日期。打包售卖、收费部署、用于企业经营等商业用途，须事先取得书面授权。请留意许可第六条的担保和责任限制。
 
 [第三方组件和模型](THIRD_PARTY.md)按各自许可使用。旧版安装包按随包提供的许可使用。
+
+---
+
+<p align="center"><strong>想要学AI的跟我们来</strong></p>
+
+<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study.png" width="24%" alt="免费AI学习"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download.png" width="24%" alt="开源项目下载"></picture></a> <a href="https://www.yuntuagi.cn/enterprise?tab=services"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services.png" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join.png" width="24%" alt="加入云途"></picture></a></p>
