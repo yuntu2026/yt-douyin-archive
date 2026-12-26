@@ -1,6 +1,6 @@
 # 云途抖音入库工具
 
-![抖音入库工具 · 把视频口播整理进飞书表格](readme-cover.png)
+![抖音入库工具 · 把视频口播整理进飞书表格](readme-cover.q90.webp)
 
 把获准处理的抖音视频转成逐字稿，再把链接和文本批量写进飞书表格。
 
@@ -24,7 +24,7 @@
 
 把抖音分享文案粘进看板，点一次「写入飞书」。工具会下载音频，在你的电脑上把口播转成文字，再把每条作品整理成飞书多维表格里的一行。下次只要在「视频原文」列搜索那句话，就能找到作品，点原链接回看。
 
-![云途入库看板：批量粘贴、处理进度、历史和失败重试](docs/展示/dashboard-readme.png)
+![云途入库看板：批量粘贴、处理进度、历史和失败重试](docs/展示/dashboard-readme.q90.webp)
 
 <p align="center"><sub>Windows 桌面程序实机截图 · 内容为演示数据，不包含用户历史。</sub></p>
 
@@ -33,7 +33,7 @@
 
 | 查看口播和互动数据 | 连接自己的飞书与本机模型 |
 | :---: | :---: |
-| ![视频详情](docs/展示/detail-readme.png) | ![首次配置](docs/展示/setup-readme.png) |
+| ![视频详情](docs/展示/detail-readme.q90.webp) | ![首次配置](docs/展示/setup-readme.q90.webp) |
 
 </details>
 
@@ -177,4 +177,4 @@ npm.cmd ci --ignore-scripts
 
 想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`（云途本人）。
 
-<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study.png" width="24%" alt="免费AI学习"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download.png" width="24%" alt="开源项目下载"></picture></a> <a href="https://www.yuntuagi.cn/enterprise?tab=services"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services.png" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join.png" width="24%" alt="加入云途"></picture></a></p>
+<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/study.q90.webp" width="24%" alt="免费AI学习"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/download.q90.webp" width="24%" alt="开源项目下载"></picture></a> <a href="https://www.yuntuagi.cn/enterprise?tab=services"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/services.q90.webp" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/join.q90.webp" width="24%" alt="加入云途"></picture></a></p>
