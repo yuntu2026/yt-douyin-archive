@@ -321,8 +321,8 @@ def save_local(values):
 
 
 def gui():
-    import dashboard
-    dashboard.launch()
+    import auto_ui
+    auto_ui.launch()
 
 
 def error_message(exc):
@@ -336,6 +336,10 @@ def error_message(exc):
 
 
 def cli():
+    if sys.argv[1:] == ['--legacy']:
+        import dashboard
+        dashboard.launch()
+        return 0
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest='cmd')
     imp = subs.add_parser('import', help='采集、转写并入库')

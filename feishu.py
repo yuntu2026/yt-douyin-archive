@@ -39,7 +39,7 @@ def existing_inbox(cfg, root):
 
 
 @asynccontextmanager
-async def session(cfg, root):
+async def session(cfg, root, *, tools=None, read_timeout_seconds=30):
     import sys
     env = dict(os.environ)
     env.update({k: os.path.expandvars(v) for k, v in cfg.get('env', {}).items()})
@@ -59,13 +59,13 @@ async def session(cfg, root):
             if not (env.get('APP_ID') and env.get('APP_SECRET')):
                 raise ValueError('未配置飞书 MCP 应用凭据，请打开「首次配置」填写自己的飞书应用信息。')
             args = [str(entry), 'mcp', '--mode', 'stdio', '--token-mode', 'tenant_access_token',
-                    '--tool-name-case', 'dot', '--tools', ','.join(UPSERT_TOOLS)]
+                    '--tool-name-case', 'dot', '--tools', ','.join(tools or UPSERT_TOOLS)]
         elif command == '{python}':
             command = sys.executable
         with open(os.devnull, 'w') as errlog:
             params = StdioServerParameters(command=command, args=args, env=env, cwd=str(root))
             async with stdio_client(params, errlog=errlog) as (read, write):
-                async with ClientSession(read, write, read_timeout_seconds=30) as client:
+                async with ClientSession(read, write, read_timeout_seconds=read_timeout_seconds) as client:
                     await client.initialize()
                     yield client
     elif cfg['transport'] == 'streamable-http':
@@ -75,7 +75,7 @@ async def session(cfg, root):
         with_headers = {k: os.path.expandvars(v) for k, v in cfg.get('headers', {}).items()}
         async with httpx.AsyncClient(headers=with_headers, timeout=35) as http:
             async with streamable_http_client(url, http_client=http) as (read, write, _):
-                async with ClientSession(read, write, read_timeout_seconds=30) as client:
+                async with ClientSession(read, write, read_timeout_seconds=read_timeout_seconds) as client:
                     await client.initialize()
                     yield client
     else:

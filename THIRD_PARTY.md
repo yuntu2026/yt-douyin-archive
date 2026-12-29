@@ -7,6 +7,7 @@
 | Python 3.12 | [PSF 许可](https://docs.python.org/3/license.html)，嵌入式解释器 |
 | Qt 6.9.3 / PySide6 Essentials / Shiboken 6.9.3 | LGPLv3 动态库；可在安装目录替换为接口兼容版本。源码：[Qt](https://download.qt.io/archive/qt/6.9/6.9.3/single/)、[Qt for Python](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.9.3-src/)。自安装版分发起至少三年，接收者可向发行人索取所分发 LGPL 组件的对应源代码，费用不超过提供副本的实际成本。发行人再次分发时须履行相应义务。|
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense；抖音公开提取器兼容代码改编自 [viking1304 的提案](https://github.com/yt-dlp/yt-dlp/pull/17826)，原贡献沿用 Unlicense。 |
+| [Douyin_TikTok_Download_API](https://github.com/evil0ctal/Douyin_TikTok_Download_API) | MIT；作者主页列表使用的 `x-secsdk-web-signature` 纯 Python 签名算法参考了该项目 `src/dtk/signing/native/websign.py` 的公开研究，已独立改写并加入本项目的错误处理。 |
 | [Node.js](https://nodejs.org/) / [Feishu OpenAPI MCP](https://github.com/larksuite/lark-openapi-mcp) | 以独立进程运行，含各自依赖，参考随附版权说明。 |
 | [MCP Python](https://github.com/modelcontextprotocol/python-sdk) | MIT；与提供方通过 stdio 通信。 |
 | [FFmpeg](https://ffmpeg.org/) | 安装包不包含 FFmpeg。除非用户显式指定可执行文件路径，否则按需获取 [imageio-ffmpeg](https://pypi.org/project/imageio-ffmpeg/0.8.2/) Windows wheel 中的独立 Gyan 构建，校验后使用。见[构建与源码](https://www.gyan.dev/ffmpeg/builds/)。 |

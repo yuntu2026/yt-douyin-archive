@@ -38,7 +38,7 @@ def _label(text, heading=False):
     label = QLabel(text)
     label.setWordWrap(True)
     label.setTextFormat(Qt.PlainText)
-    label.setStyleSheet('color:#172745;font-size:16px;font-weight:700' if heading else 'color:#536685;font-size:12px;')
+    label.setStyleSheet('color:#26221f;font-size:16px;font-weight:700' if heading else 'color:#70665e;font-size:13px;')
     return label
 
 
@@ -46,7 +46,7 @@ def _button(text, slot, primary=False):
     button = QPushButton(text)
     button.setAutoDefault(False)
     button.setCursor(Qt.PointingHandCursor)
-    button.setMinimumHeight(32)
+    button.setFixedHeight(36)
     if primary:
         button.setObjectName('primary')
     button.clicked.connect(slot)
@@ -56,24 +56,14 @@ def _button(text, slot, primary=False):
 class SettingsDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.content_schema = getattr(parent, 'content_schema', False)
         self.setWindowTitle('首次配置与设置')
         self.cfg = support.load_settings()
         self.worker = None
-        self.setStyleSheet('''
-            QDialog, QScrollArea, QWidget#setupBody {background:#f5f7fb; border:0;}
-            QWidget {font:13px 'Microsoft YaHei UI'; color:#23344e;}
-            QFrame#section {background:white;border:1px solid #e1e7f2;border-radius:13px;}
-            QLineEdit {background:#f9fbff; border:1px solid #dce4f1; border-radius:7px;padding:6px;}
-            QLineEdit:focus {border:1px solid #496beb;}
-            QPushButton {background:#ebf1ff; color:#294bc8; padding:5px 11px; border:0; border-radius:7px;}
-            QPushButton:hover {background:#dfe8ff;}
-            QPushButton#primary {background:#385beb;color:white;font-weight:600;}
-            QPushButton:disabled {background:#e7ecf4;color:#7b8ca9;}
-            QProgressBar {border:0;background:#e3e9f4;border-radius:3px;}
-            QProgressBar::chunk {background:#385beb;border-radius:3px;}
-        ''')
+        from theme import STYLE
+        self.setStyleSheet(STYLE)
         screen = self.screen().availableGeometry()
-        self.resize(min(720, screen.width()-40), min(768, screen.height()-60))
+        self.resize(min(760, screen.width()-40), min(768, screen.height()-60))
         main = QVBoxLayout(self)
         main.setContentsMargins(18, 14, 18, 15)
         main.setSpacing(10)
@@ -92,13 +82,16 @@ class SettingsDialog(QDialog):
             form = QFormLayout(panel)
             form.setContentsMargins(16,13,16,14)
             form.setVerticalSpacing(9)
+            form.setHorizontalSpacing(14)
             form.setLabelAlignment(Qt.AlignLeft|Qt.AlignVCenter)
             form.addRow(_label(title, True))
             form.addRow(_label(subtitle))
             content.addWidget(panel)
             return form
 
-        form = section('01   飞书应用与多维表格', '使用已发布的企业自建应用，为应用开通多维表格读写权限，并在目标表添加该应用为可管理的文档应用。')
+        login = section('抖音登录', '采集作者主页时需要登录。请在独立窗口中登录，完成后关闭窗口。仅导入视频链接可以跳过。')
+        login.addRow(_button('登录抖音', self.login))
+        form = section('飞书应用与多维表格', '使用已发布的企业自建应用，为应用开通多维表格读写权限，并在目标表添加该应用为可管理的文档应用。')
         self.identity = QLineEdit(placeholderText='cli_ 开头的应用 ID')
         self.secret = QLineEdit(placeholderText='仅保存在本机受限目录')
         self.secret.setEchoMode(QLineEdit.Password)
@@ -126,7 +119,7 @@ class SettingsDialog(QDialog):
         links.addStretch()
         links.addWidget(_button('测试飞书连接', self.test_feishu))
         form.addRow(links)
-        models = section('02   本机语音转写', '已有环境可手动选择。首次安装需 Windows x64 和官方 Python 3.12，模型约 2.2 GB，含依赖建议预留 8 GB。安装会联网，不会更改系统 Python。')
+        models = section('本机语音转写', '已有环境可手动选择。首次安装需 Windows x64 和官方 Python 3.12，模型约 2.2 GB，含依赖建议预留 8 GB。安装会联网，不会更改系统 Python。')
         raw = support.asr_paths(self.cfg['asr'])
         root = app.DATA / 'voice'
         managed = support.asr_paths({'python': str(root / 'cpu312/Scripts/python.exe'),
@@ -134,6 +127,7 @@ class SettingsDialog(QDialog):
         self.paths = {}
         for key, title in [('python', 'Python'), *((key, data[0]) for key, data in support.MODELS.items())]:
             row = QHBoxLayout()
+            row.setSpacing(12)
             entry = QLineEdit(raw.get(key) or managed.get(key, ''))
             entry.setPlaceholderText('已安装 FunASR 的 python.exe' if key=='python' else f'{title}模型目录')
             self.paths[key] = entry
@@ -174,7 +168,7 @@ class SettingsDialog(QDialog):
         return {key: edit.text().strip().strip('"') for key, edit in self.paths.items()}
 
     def info(self, text, error=False):
-        self.status.setStyleSheet('font-size:13px;color:' + ('#a53040' if error else '#274bbb'))
+        self.status.setStyleSheet('font-size:13px;color:' + ('#a53040' if error else '#70553e'))
         self.status.setText(text)
 
     def start(self, task, message, success):
@@ -206,6 +200,15 @@ class SettingsDialog(QDialog):
         else:
             self.success(worker.result)
         worker.deleteLater()
+
+    def login(self):
+        import douyin_home
+        def sign_in(_):
+            try:
+                douyin_home.login_douyin(quiet=True)
+            except douyin_home.DouyinListError:
+                raise support.SetupError('未检测到登录状态。请确认已安装 Chrome 或 Edge，登录抖音后再关闭独立窗口。') from None
+        self.start(sign_in, '请在浏览器中登录抖音，完成后关闭该窗口。', lambda _: self.info('已保存独立登录状态。'))
 
     def install(self):
         preferred = self.values()['python']
@@ -240,7 +243,14 @@ class SettingsDialog(QDialog):
                     own = support.own_credential(feishu.credential_path(cfg, app.ROOT))
                     if not own or json.loads(own.read_text(encoding='utf-8')).get('app_id') != identity:
                         raise support.SetupError('请同时填写该应用的 App Secret。')
-                return len(asyncio.run(feishu.inspect_fields(cfg, target, app.ROOT)))
+                import feishu_content
+                fields = asyncio.run(feishu.inspect_fields(cfg, target, app.ROOT))
+                if self.content_schema:
+                    wrong = [name for name, (kind, _) in feishu_content.FIELD_SCHEMA.items()
+                             if fields.get(name) != kind]
+                    if wrong:
+                        raise support.SetupError('连接成功。新版表格需要补齐或调整字段类型：' + '、'.join(wrong))
+                return len(fields)
             except support.SetupError:
                 raise
             except Exception:

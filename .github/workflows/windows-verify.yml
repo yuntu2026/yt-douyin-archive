@@ -82,7 +82,7 @@ jobs:
       - name: Test install, integrated tools and uninstall on this ephemeral machine only
         run: |
           $ErrorActionPreference = 'Stop'
-          $installer = Join-Path $env:RUNNER_TEMP 'YuntuScan\release\YuntuDouyin-1.0.0-Windows-x64-Setup.exe'
+          $installer = Join-Path $env:RUNNER_TEMP 'YuntuScan\release\YuntuDouyin-1.1.0-Windows-x64-Setup.exe'
           Get-FileHash $installer
           $dest = Join-Path $env:RUNNER_TEMP 'YuntuInstalledQA'
           if (Test-Path $dest) { throw 'Expected unused install directory' }
@@ -92,12 +92,14 @@ jobs:
           if ($p.ExitCode) { throw 'Self-test failed' }
           $r = Get-Content "$env:LOCALAPPDATA\YuntuDouyin\self-test.json" -Raw | ConvertFrom-Json
           if (!$r.ui -or !$r.yt_dlp -or $r.mcp -ne 'bitable.v1.appTableRecord.create') { throw 'Self-test incomplete' }
+          $plan = & "$dest\yt-douyin.exe" plan --videos https://www.douyin.com/video/123456 | ConvertFrom-Json
+          if ($LASTEXITCODE -or !$plan.ok -or $plan.plan.count -ne 1 -or $plan.write) { throw 'CLI failed' }
           $u = Start-Process "$dest\unins000.exe" -ArgumentList '/VERYSILENT /NORESTART' -Wait -PassThru
           if ($u.ExitCode -or (Test-Path "$dest\云途抖音入库工具.exe")) { throw 'Uninstall failed' }
           if (Get-MpThreatDetection | Where-Object InitialDetectionTime -gt (Get-Date).AddMinutes(-25)) { throw 'Detection reported during verification' }
           $hash = (Get-FileHash $installer).Hash
-          if ($hash -ne (Get-FileHash 'release\YuntuDouyin-1.0.0-Windows-x64-Setup.exe').Hash) { throw 'Package was changed' }
-          "$hash  YuntuDouyin-1.0.0-Windows-x64-Setup.exe" | Set-Content 'release\SHA256SUMS.txt' -Encoding ascii
+          if ($hash -ne (Get-FileHash 'release\YuntuDouyin-1.1.0-Windows-x64-Setup.exe').Hash) { throw 'Package was changed' }
+          "$hash  YuntuDouyin-1.1.0-Windows-x64-Setup.exe" | Set-Content 'release\SHA256SUMS.txt' -Encoding ascii
           "Installed, verified and uninstalled. SHA-256: $hash" | Out-File $env:GITHUB_STEP_SUMMARY -Append
       - name: Retain tested installer for an authorized manual main release
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'yuntu2026/yt-douyin-archive'
@@ -107,5 +109,5 @@ jobs:
           retention-days: 7
           if-no-files-found: error
           path: |
-            release/YuntuDouyin-1.0.0-Windows-x64-Setup.exe
+            release/YuntuDouyin-1.1.0-Windows-x64-Setup.exe
             release/SHA256SUMS.txt

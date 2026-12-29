@@ -11,6 +11,8 @@
     "vad": "%USERPROFILE%/.cache/modelscope/models/iic--speech_fsmn_vad_zh-cn-16k-common-pytorch/snapshots/master",
     "punc": "%USERPROFILE%/.cache/modelscope/models/iic--punc_ct-transformer_cn-en-common-vocab471067-large/snapshots/master",
     "ncpu": 4,
+    "batch_size_s": 60,
+    "device": "auto",
     "timeout_seconds": 1800
   },
   "mcp": {
@@ -25,6 +27,7 @@
   "target": {
     "app_token": "",
     "table_id": "",
+    "view_id": "",
     "url_type": "text",
     "fields": {
       "video_id": "视频ID",

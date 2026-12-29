@@ -10,7 +10,13 @@ for name in ('stdout','stderr'):
 
 
 def main():
+    if Path(sys.executable).stem.lower() == 'yt-douyin':
+        import logging
+        import agent_cli
+        logging.disable(logging.CRITICAL)
+        raise SystemExit(agent_cli.main())
     import app
+    import auto_ui
     import dashboard
     import setup_ui
     if sys.argv[1:] == ['--self-test']:
@@ -23,6 +29,8 @@ def main():
         assert not QIcon(dashboard.MARK).pixmap(32,32).isNull()
         assert (app.ROOT / 'node.exe').is_file()
         assert (app.ROOT / 'funasr_worker.py').is_file()
+        assert (app.ROOT / 'asr_stream_worker.py').is_file()
+        assert (app.ROOT / 'yt_dlp_plugins' / 'extractor' / 'douyin_user.py').is_file()
         cfg = app.config()
         # Tool discovery does not authenticate or write a record.
         cfg['mcp'] = {'node': str(app.ROOT/'node.exe'), 'env': {'APP_ID':'cli_test','APP_SECRET':'testonly'}}
@@ -31,13 +39,19 @@ def main():
             assert downloader.get_info_extractor('Douyin')
         (app.HOME_DIR/'self-test.json').write_text(json.dumps({'mcp': tool, 'keys':keys, 'ui':True, 'yt_dlp':True}), encoding='utf-8')
         return
-    dashboard.launch()
+    if sys.argv[1:] == ['--legacy']:
+        dashboard.launch()
+    else:
+        auto_ui.launch()
 
 
 if __name__ == '__main__':
     try:
         main()
     except Exception as exc:
+        if Path(sys.executable).stem.lower() == 'yt-douyin':
+            print('{"ok":false,"error":"startup_failed"}')
+            sys.exit(5)
         import ctypes
         if sys.argv[1:] == ['--self-test']:
             import traceback

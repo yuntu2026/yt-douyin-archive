@@ -40,13 +40,14 @@ def main():
     node=Path(args.node).resolve()
     if not (ROOT/'node_modules/@larksuiteoapi/lark-mcp/dist/cli.js').is_file():
         cli.error('Run npm ci --ignore-scripts first')
-    subprocess.run([sys.executable, '-m','PyInstaller','--noconfirm','--windowed','--onedir','--noupx',
-        '--name',NAME,'--icon','yuntu.ico','--exclude-module','imageio_ffmpeg','--exclude-module','tkinter',
-        '--collect-all','yt_dlp','--copy-metadata','mcp','--collect-submodules','mcp.client',
-        'release_entry.py'],cwd=ROOT,check=True)
+    subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', 'windows.spec'],
+                   cwd=ROOT, check=True)
     out=ROOT/'dist'/NAME/'_internal'
-    for file in ('yuntu.png','config.example.json','funasr_worker.py','LICENSE.txt','THIRD_PARTY.md'):
+    for file in ('yuntu.png','config.example.json','funasr_worker.py','asr_stream_worker.py',
+                 'asr_batch_worker.py','LICENSE.txt','THIRD_PARTY.md'):
         shutil.copyfile(ROOT/file,out/file)
+    shutil.copytree(ROOT/'yt_dlp_plugins', out/'yt_dlp_plugins',
+                    ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copyfile(node,out/'node.exe')
     shutil.copytree(ROOT/'node_modules',out/'node_modules',ignore=shutil.ignore_patterns('.cache','.bin','.npmrc','.env','*.log','*.map'))
     notices(out/'notices',node)
