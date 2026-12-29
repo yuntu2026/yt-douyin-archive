@@ -1,0 +1,18 @@
+name: 功能建议
+description: 希望改进云途抖音入库工具的哪一步？
+title: '[建议] '
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想完成什么，现在遇到了什么困难？
+      placeholder: 例如，转写完一批访谈后，希望按作者导出文本，方便离线校对。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 理想的操作和结果是什么？
+      description: 可以用虚构的例子描述。请不要提供私人链接、密钥或真实业务数据。
+    validations:
+      required: true

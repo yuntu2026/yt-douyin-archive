@@ -1,0 +1,69 @@
+name: Windows upgrade and rollback
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run containing the tested Windows installer
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upgrade:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the previous release and the new candidate
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUN_ID -notmatch '^[0-9]+$') { throw 'Expected numeric Actions run id' }
+          gh release download v1.0.0 --pattern '*Setup.exe'
+          if ($LASTEXITCODE) { throw 'Previous release not found' }
+          $old = '.\YuntuDouyin-1.0.0-Windows-x64-Setup.exe'
+          if ((Get-FileHash $old).Hash -ne '1a3b97a5e24a747792d40b4170932bf5c1ea4d122b1f83c77f42c4509bcf5a9b') { throw 'Unexpected original package' }
+          gh run download $env:RUN_ID --name windows-verified-candidate
+          if ($LASTEXITCODE) { throw 'No candidate' }
+          .\install-agent.ps1 -VerifyOnly
+      - name: Test agent upgrade and rollback on a disposable machine
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dest = "$env:LOCALAPPDATA\Programs\YuntuDouyin"
+          $data = "$env:LOCALAPPDATA\YuntuDouyin"
+          if ((Test-Path $dest) -or (Test-Path $data)) { throw 'Not a clean runner' }
+          if (!(Get-MpComputerStatus).RealTimeProtectionEnabled) {
+            Set-MpPreference -DisableRealtimeMonitoring $false
+            Start-Sleep -Seconds 5
+          }
+          if (!(Get-MpComputerStatus).RealTimeProtectionEnabled) { throw 'Protection is off' }
+          function Invoke-TestSetup([string]$path) {
+            $p = Start-Process -FilePath $path -ArgumentList '/VERYSILENT /NORESTART /SP-' -WindowStyle Hidden -PassThru -Wait
+            if ($p.ExitCode) { throw 'Setup or uninstall failed' }
+          }
+          $old = '.\YuntuDouyin-1.0.0-Windows-x64-Setup.exe'
+          Invoke-TestSetup $old
+          New-Item -ItemType Directory -Path "$data\data" -Force | Out-Null
+          '{}' | Set-Content "$data\config.local.json"
+          'keep' | Set-Content "$data\data\sample.txt"
+          $before = (Get-FileHash "$data\config.local.json").Hash
+          $result = .\install-agent.ps1 | ConvertFrom-Json
+          if (!$result.installed -or !(Test-Path "$dest\yt-douyin.exe")) { throw 'Upgrade failed' }
+          $plan = & $result.cli plan --author https://www.douyin.com/user/MS4wDemoCreator | ConvertFrom-Json
+          if (!$plan.ok -or $plan.plan.count -ne '5') { throw 'Author plan failed' }
+          Invoke-TestSetup "$dest\unins000.exe"
+          if (Test-Path "$dest\yt-douyin.exe") { throw 'CLI was not removed' }
+          Invoke-TestSetup $old
+          $p = Start-Process "$dest\云途抖音入库工具.exe" -ArgumentList '--self-test' -WindowStyle Hidden -Wait -PassThru
+          if ($p.ExitCode) { throw 'Rollback self-test failed' }
+          if ((Get-FileHash "$data\config.local.json").Hash -ne $before -or (Get-Content "$data\data\sample.txt") -ne 'keep') { throw 'Test files changed' }
+          Invoke-TestSetup "$dest\unins000.exe"
+          'Agent upgrade and rollback verified' | Out-File $env:GITHUB_STEP_SUMMARY -Append
