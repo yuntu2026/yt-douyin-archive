@@ -4,6 +4,8 @@
 
 粘贴抖音作者主页或视频链接，工具在本机转写口播，把原文、封面和互动数据整理进飞书多维表格。
 
+## [📖 查看文字版教程 ↗](https://www.yuntuagi.cn/learning/tools/yt-douyin-archive)
+
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 自己安装 | [下载 Windows x64 安装包](https://github.com/yuntu2026/yt-douyin-archive/releases/download/v1.1.0/YuntuDouyin-1.1.0-Windows-x64-Setup.exe) · [首次配置](docs/首次配置.md) |
