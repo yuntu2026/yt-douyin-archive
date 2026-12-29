@@ -40,6 +40,10 @@ jobs:
           $dest = "$env:LOCALAPPDATA\Programs\YuntuDouyin"
           $data = "$env:LOCALAPPDATA\YuntuDouyin"
           if ((Test-Path $dest) -or (Test-Path $data)) { throw 'Not a clean runner' }
+          if (!(Get-MpComputerStatus).RealTimeProtectionEnabled) {
+            Set-MpPreference -DisableRealtimeMonitoring $false
+            Start-Sleep -Seconds 5
+          }
           if (!(Get-MpComputerStatus).RealTimeProtectionEnabled) { throw 'Protection is off' }
           function Invoke-TestSetup([string]$path) {
             $p = Start-Process -FilePath $path -ArgumentList '/VERYSILENT /NORESTART /SP-' -WindowStyle Hidden -PassThru -Wait
